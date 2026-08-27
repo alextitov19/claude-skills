@@ -1,0 +1,22 @@
+{
+  "name": "alex-titov-skills",
+  "owner": {
+    "name": "Alex Titov",
+    "url": "https://github.com/AlexTitov19"
+  },
+  "metadata": {
+    "description": "Nine opinionated Claude Code skills for shipping client software: frontend, backend, review, E2E, performance, cleanup, demos, documents, and scope.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    { "name": "frontend",       "source": "./skills/frontend",       "description": "Design and build React web, React Native/Expo, and SwiftUI interfaces that don't look AI-generated." },
+    { "name": "backend",        "source": "./skills/backend",        "description": "Design and build Go (and Python) services — APIs, data layer, jobs, auth, path to production." },
+    { "name": "pr-review",      "source": "./skills/pr-review",      "description": "Review a PR against a codebase's own standards rather than generic correctness." },
+    { "name": "e2e-testing",    "source": "./skills/e2e-testing",    "description": "Drive a running app end to end with Playwright and Maestro, against a deployed environment." },
+    { "name": "optimization",   "source": "./skills/optimization",   "description": "Make an app measurably faster — measure first, prove the win, refuse to guess." },
+    { "name": "bonus-features", "source": "./skills/bonus-features", "description": "Decide what is worth adding once the agreed scope is built, and what isn't." },
+    { "name": "demo-recording", "source": "./skills/demo-recording", "description": "Record a product demo of a running app: capture, narration, assembly." },
+    { "name": "documents",      "source": "./skills/documents",      "description": "Write and render client-facing PDFs that look designed and don't read as AI-written." },
+    { "name": "cleanup",        "source": "./skills/cleanup",        "description": "Remove dead code, stale docs, and abandoned branches — proving unreachability first." }
+  ]
+}
