@@ -75,6 +75,11 @@ from its header) · **the last page** (a single trailing line is the most common
 because clients still print and almost nobody tests it · and **the file size**, because a document
 that won't attach to an email hasn't been delivered.
 
+**For a long report or handover guide, get a reader who wasn't in the room.** If the **EGM** plugin
+is installed, the user can run `egm-review-loop` on the markdown. Its reviewers never saw the
+conversation, so they flag every term and assumption the document leans on without explaining.
+⚠️ It judges substance and clarity, not this skill's prose rules, so step 2 still applies.
+
 ## Non-negotiables
 
 - ⚠️ **No em-dashes in a client-facing document.** Not in body text, headings, or captions.
@@ -119,10 +124,14 @@ manipulation:
   blocking on a full download, and `--optimize-level=all` when a report is too big to email.
 
 Related: UI copy → `frontend`. Video demos and their one-page companions → `demo-recording`.
+Engineering design specs → EGM's `egm-draft`, where installed. Those are internal and written in
+the engineering register, so the client rules here don't apply to them.
 
 ## Companions
 
 **Standalone.** Renders its own PDFs through a browser; it does not require a PDF library skill. If you have Anthropic's bundled `pdf` skill, hand *manipulation* to it — splitting, rotating, watermarking, form-filling, OCR. Pairs with `frontend` (shared anti-slop rules) and `demo-recording`.
+
+**Third-party, optional:** **EGM**'s `egm-review-loop` for a fresh-eyes review of a long document before it's rendered. A handoff, not a requirement.
 
 ## References
 

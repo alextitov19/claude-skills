@@ -49,6 +49,33 @@ defaults are opinionated on purpose, and editing them locally is the point.
 Each skill names its companions at the bottom of its `SKILL.md`. **All cross-references are handoffs,
 not requirements** — every skill works alone.
 
+## Companion plugins
+
+Added December 2026. Three third-party plugins are referenced where they genuinely help. **None is
+required.** Each reference says what the skill does without the plugin, and draws the boundary
+between them.
+
+| Plugin                                                                              | What it is                                                                                  | Where the skills use it                                                                                                                                                                                                                                       |
+| ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Ponytail](https://github.com/DietrichGebert/ponytail)                              | "Lazy senior dev" mode: smallest complete change, stdlib first, no unrequested abstractions | `frontend`, `backend` (it governs code volume, never their non-negotiables) · `pr-review` (over-engineering findings are its job) · `cleanup` (`ponytail-audit` seeds the survey, `ponytail-debt` is the shortcut ledger) · `optimization` (its speed findings are leads that still need a baseline) · `e2e-testing` · `bonus-features` |
+| [Unslop](https://github.com/heydamir/unslop)                                        | A remediation pass for UI that already looks AI-generated                                   | `frontend` (vibecoded screens) · `bonus-features` (polish mode as a zero-surface bonus) · `demo-recording` (fix before you record) · `e2e-testing` (a hand-off, not a test failure)                                                                       |
+| [EGM](https://github.com/google/elephant-goldfish-model) (Elephant-Goldfish Model) | Design a feature with context, then review the design with fresh-context subagents          | `backend` (a design doc before the contract step) · `pr-review`, `cleanup` (doc-versus-code drift) · `documents` (a fresh-eyes review of a long report)                                                                                                     |
+
+```
+/plugin marketplace add DietrichGebert/ponytail
+/plugin install ponytail@ponytail
+/plugin marketplace add heydamir/unslop
+/plugin install unslop@heydamir
+/plugin marketplace add google/elephant-goldfish-model
+/plugin install egm@egm
+```
+
+Codex takes the same repos with `codex plugin marketplace add <repo>` and `codex plugin add <plugin>@<marketplace>`.
+
+⚠️ **The rule that matters most: a plugin never overrides a skill's non-negotiables.** Ponytail's
+"do less" doesn't get to skip an empty state or a tenant filter. And EGM's skills run only when the
+user invokes them, so the skills suggest the command rather than calling it.
+
 ## How they were built
 
 This is the part worth judging them on.

@@ -161,10 +161,14 @@ or a third-party change — **defer it explicitly with reasoning** rather than h
 - **"It passes its tests" is not evidence for agent-written code.** Of generated candidates that
   passed their public tests, 53% failed hidden ones — the same misunderstanding wrote both the code
   and the test. Driving the running app is the only thing that breaks that circularity.
+  ⚠️ **Ponytail's "leave one small test" rule** is about unit checks on new logic. It is not a
+  substitute for this, for exactly that reason.
 
 ## Companions
 
 **Standalone.** Pairs with `frontend` and `backend` (what it verifies) and `demo-recording` (which reuses the same drivers to capture footage rather than assert on it).
+
+**Third-party, optional:** a screen that works but looks generated is a `frontend` or **Unslop** finding, not an E2E failure. Note it in one line and hand it off rather than letting aesthetics into pass/fail.
 
 ## References
 

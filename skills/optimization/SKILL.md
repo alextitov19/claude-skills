@@ -140,6 +140,9 @@ cost Actions minutes that aren't available anyway.
   measurable — that _is_ the work, not a preliminary to it.
 - **Profile before you theorize.** Developer intuition about bottlenecks is unreliable, and it is
   most unreliable in code you wrote yourself.
+- ⚠️ **Speed and scale findings from reading code are hypotheses.** That includes Ponytail's
+  `ponytail-review` and `ponytail-audit`, `/code-review`, and your own reading. "A query per item"
+  is a good lead. It becomes a target only once a profile shows the time going there.
 - **One change at a time**, each measured.
 - **Report both numbers, with units and conditions.** Never a bare percentage, never "much faster."
 - **A change that doesn't move the number gets reverted**, even when it's obviously better code.
@@ -153,6 +156,8 @@ cost Actions minutes that aren't available anyway.
 ## Companions
 
 **Standalone.** Pairs with `backend` and `frontend` (where the fixes land) and `cleanup` — note the boundary: removing a dependency because it's *unused* is `cleanup`; because the bundle is *slow* is this skill, and it will demand a baseline first.
+
+**Third-party, optional:** **Ponytail**'s review and audit skills are a source of leads. A lead from either becomes a target here only once it has a baseline. A handoff, not a requirement.
 
 ## References
 

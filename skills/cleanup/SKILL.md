@@ -90,6 +90,11 @@ production.
 deletion.** **The stale doc is the thing you read on re-entry six months later** — and it's the only entropy the client's next developer pays for directly. It's
 code-to-_prose_ drift, which is why it needs naming separately from the code-to-code kind.
 
+If the **EGM** plugin is installed, its `egm-drift-report <docs folder>` does the design-doc half
+of this mechanically: it compares each doc with the source, writes a dated report, and leaves
+the decision to you, per difference, about whether the doc or the code moves. The user runs it,
+so suggest the command.
+
 **3. Half-finished migrations.** A feature flag that's been on for a year. An A/B branch that lost.
 New code using pattern X while old code uses pattern Y and nobody remembers which was supposed to
 win.
@@ -110,6 +115,10 @@ work stranded on unmerged branches; merged branches still alive.
 
 **6. Comment rot.** ⚠️ Worse than a missing comment, because it's _wrong_ rather than absent. The
 cheap specific check: **TODOs and FIXMEs that have already been done.**
+
+Deliberate shortcuts are the exception, as long as they say when to revisit. Where **Ponytail**
+is installed, `ponytail-debt` lists every `shortcut:` marker and tags the ones with **no upgrade
+trigger**. Those are the rot candidates. The rest are a ledger, not entropy.
 
 ## Before anything: should you clean at all?
 
@@ -147,6 +156,10 @@ tool, because it trains you to ignore it.
 
 ⚠️ **Prefer compiler-verified over grep-verified.** The LSP servers are installed and currently used
 by no skill — a find-references result is a fact; a grep is a guess.
+
+⚠️ **`ponytail-audit` is a survey, not a verdict.** Its delete, merge and split list comes from a
+model reading code, which the fence below treats as close to zero evidence. Use it to seed the
+ranked proposal, then send every item through steps 2–4 like anything else.
 
 ### 2. Prove it's unreachable
 
@@ -239,6 +252,8 @@ often the right final answer on client work.
 | Overlap                                              | Owner                                                                  |
 | ---------------------------------------------------- | ---------------------------------------------------------------------- |
 | Duplication in a diff, or in changed code            | **`pr-review`** and the built-in `/simplify`                           |
+| Over-engineering in a diff ("this could be smaller") | **Ponytail's `ponytail-review`**, where installed                      |
+| Design docs that drifted from the code               | **cleanup**, with EGM's `egm-drift-report` doing the comparison        |
 | Duplication found by repo-wide sweep, 3+ copies      | **cleanup**                                                            |
 | Unused imports, unused locals, formatting            | ⚠️ **The linters.** Never report these                                 |
 | Missing linter config or tooling                     | **`stack-bootstrap`** — hand off, don't fix                            |
@@ -272,6 +287,8 @@ often the right final answer on client work.
 ## Companions
 
 **Standalone**, and the most cross-referential of the nine: it defers duplication-in-a-diff to `pr-review`, bundle-size work to `optimization`, missing tooling config to `stack-bootstrap` (a separate skill, not in this set), and gap-filling to `bonus-features`. **All of those are handoffs, not requirements** — where a companion is absent, the boundary note simply tells you the work is out of scope for this skill.
+
+**Third-party, optional:** **Ponytail** (`ponytail-audit` to seed the survey, `ponytail-debt` for the shortcut ledger) and **EGM** (`egm-drift-report` for stale design docs). Same rule: handoffs, not requirements.
 
 ## References
 

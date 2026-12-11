@@ -58,6 +58,12 @@ rendered badly ("shows '750'; expected '$750,000'"). And when non-experts judge 
 credibility judgments reference the visual surface** — while in one classic study aesthetics drove
 perceived usability and _actual_ usability had no such effect.
 
+**The cheapest candidate of all is a polish pass on the screen the client will demo first.** If the
+**Unslop** plugin is installed, its **polish mode** (light slop: fix only what the audit found, keep
+the brand) passes test 2 by construction, because it adds no table, no endpoint, nothing that can
+break at 2am. ⚠️ **Its full-redesign mode is not a bonus.** A new direction the client didn't ask
+for is scope, and on an existing brand it breaks `frontend`'s conform rule.
+
 **The generator worth knowing: the best additions give an invisible property a visible readout.** An
 audit log makes data integrity visible. A "saved" indicator makes persistence visible. A live count
 makes sync visible. That turns the perception gap from a complaint into a source of candidates.
@@ -162,6 +168,8 @@ into a discount — the client anchors to it, expects it again, and mentally ded
 ## Companions
 
 **Standalone.** Pairs with `backend` and `frontend` (which implement what this skill selects), `optimization`, and `pr-review`. The boundary worth knowing: this skill calls missing empty states and missing exports *gaps*, not bonuses.
+
+**Third-party, optional:** **Unslop** in polish mode, for the zero-surface visual pass. **Ponytail** at its `ultra` level pushes back on any part of a request the need doesn't justify, which is test 2 applied to your own proposals. Both are handoffs, not requirements.
 
 ## References
 

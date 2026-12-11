@@ -28,6 +28,11 @@ levels and `--fix`. Run both. What this one adds is what a generic reviewer cann
 house standards carried by the `backend` and `frontend` skills, the repo's own `CLAUDE.md`, tenant
 isolation, the OpenAPI contract, and the scope agreement.
 
+Where the **Ponytail** plugin is installed, its `ponytail-review` is another generic pass
+(correctness, risk, load, tests, and **what to delete**). ⚠️ **Over-engineering findings belong
+to it, never to this skill.** "This could be smaller" is a judgment of the author's approach,
+not a live failure, and the non-negotiables below rule those out here.
+
 ## Workflow
 
 ### 1. Scope
@@ -80,6 +85,9 @@ Read, in this order:
    React/RN/Swift.
 5. **The scope agreement**, on client work. _"Does this implement what we agreed to build, and
    did it quietly add something that wasn't scoped?"_ is a question no other reviewer can ask.
+6. **The design doc, if the change had one.** Read the section the diff implements and judge
+   the diff against it. A repo-wide doc-versus-code sweep is not a review; that's EGM's
+   `egm-drift-report`, which the user runs.
 
 ### 4. Review
 
@@ -146,6 +154,8 @@ declined.
 ## Companions
 
 **Standalone**, and stronger with `backend` and `frontend` installed — the Go and web lenses are grounded in their references, and will cross-check against them when present. Without them the lenses still apply; they just can't cite the house reasoning.
+
+**Third-party, optional:** **Ponytail**'s `ponytail-review` owns over-engineering findings, and **EGM**'s `egm-drift-report` owns design-doc drift across a repo. Both are handoffs, not requirements.
 
 ## References
 

@@ -67,6 +67,9 @@ route: acceptance map → shot list → captured footage → narration script �
   empty dashboard.
 - **Walk the path once manually.** Find the slow load, the empty state, the console error — before
   the recording finds them for you.
+- **A screen on the path that looks generated gets fixed first, as its own change.** Do it through
+  `frontend`, or through **Unslop**'s polish mode where it's installed. Never restyle in the
+  recording branch: the demo should show code that shipped, not a costume.
 
 Many projects already have one-click role logins and demo seed commands. **Look for them before building anything.**
 
@@ -179,6 +182,8 @@ looking like a messenger.
 ## Companions
 
 **Standalone.** Pairs with `e2e-testing` — the same Playwright and Maestro drivers, pointed at capture instead of assertion — and with `documents` when the demo ships alongside a written deliverable.
+
+**Third-party, optional:** **Unslop** cleans up a generated-looking screen before you record it. Its story video is a before-and-after reel of a redesign. That's a design artifact, not a product demo, so use it only when the redesign is the thing being shown.
 
 ## References
 

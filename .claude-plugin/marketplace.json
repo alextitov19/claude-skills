@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "Nine opinionated Claude Code skills for shipping client software: frontend, backend, review, E2E, performance, cleanup, demos, documents, and scope.",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   "plugins": [
     { "name": "frontend",       "source": "./skills/frontend",       "description": "Design and build React web, React Native/Expo, and SwiftUI interfaces that don't look AI-generated." },

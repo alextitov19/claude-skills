@@ -18,6 +18,11 @@ Two things carry that:
   size and lifespan. Five layers of indirection around a CRUD app is as much a failure as no
   layers around a complex domain.
 
+**Ponytail mode**, where it's installed, pushes the same way as the structure rule: no
+interface with one implementation, stdlib before a dependency, deletion over addition.
+⚠️ It gets no vote on the non-negotiables below. Tenant filtering, context propagation,
+graceful shutdown and the contract entry are scope, not ceremony.
+
 Go is the default. Reach for Python only when the reasons in `references/python.md` apply.
 
 ## Workflow
@@ -44,6 +49,16 @@ breaks the frontend and is only discovered by a person.
 Before implementing an endpoint, settle: path and method, request and response shapes, error
 cases and their status codes, pagination, and auth requirements. Then make the spec and the
 handler impossible to disagree — see `references/go-http.md` for how.
+
+**A feature with real design decisions gets a design doc before the spec**: a new service, a
+tenancy model, webhook delivery, anything touching money or auth, anything you'd have to defend
+in a year. If the **EGM** plugin (Elephant-Goldfish Model) is installed, propose
+`egm-brainstorm` → `egm-draft` → `egm-review`. Its reviewers read the draft and the code
+without the conversation, which is how they catch the assumption you and the user both stopped
+seeing. ⚠️ **EGM skills run only when the user invokes them** (`/egm:egm-review <doc>` in
+Claude Code, the skill picker in Codex), so suggest the command instead of trying to call it. A
+single endpoint doesn't need this, and `egm-lite` covers refactors and bug fixes. **An EGM
+review does not replace the gate in step 5.**
 
 ### 3. Model
 
@@ -111,6 +126,8 @@ These hold on every project regardless of size or client:
 ## Companions
 
 **Standalone.** Pairs with `pr-review` (which uses this skill's rules as its Go review lens), `optimization` (when something built here turns out slow), `frontend` (the OpenAPI spec is the contract between them), and `cleanup`.
+
+**Third-party, optional:** **EGM** for designing and goldfish-reviewing a feature before the contract step, and **Ponytail** for keeping the code small. Both are handoffs, not requirements.
 
 ## References
 

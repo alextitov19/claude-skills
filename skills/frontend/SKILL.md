@@ -41,6 +41,16 @@ Classify the result — this sets how much of your own aesthetic judgment applie
 The single most common failure in client work is redesigning something that already
 had an identity. When in doubt, conform.
 
+**A screen that already looks generated is a remediation job, not a greenfield one.**
+Purple gradients, glows, emoji labels, uppercase tracked eyebrows, spacing that changes
+from card to card: that screen has signals, but they're slop, not identity. If the
+**Unslop** plugin is installed, run its `unslop` skill on it. It audits against a sign
+list, derives a direction from the product, **stops for approval before editing**, then
+fixes in ordered passes (spacing, color, icons, copy, type, layout, details, visuals,
+motion). It also snapshots a live site when all you have is a URL. ⚠️ Its token values are
+defaults, so in existing-system mode the project's contract wins, the same rule as above.
+Without the plugin, `references/anti-slop.md` covers the same ground.
+
 ### 2. Contract
 
 Settle where "what good looks like" lives before editing pixels. Client brand kit >
@@ -119,10 +129,16 @@ These hold regardless of register, platform, or client taste:
   component is indistinguishable from the component library's own docs example
   (shadcn's Card, a stock Expo screen, a default SwiftUI List), you haven't designed
   anything yet — you've assembled it.
+- ⚠️ **Ponytail mode, when active, governs code volume, not design.** Every state, the
+  contrast and focus rules, reduced motion, and real copy on this list are scope, never
+  the "extras" it skips. Its library rule already agrees with this skill: one library per
+  job, and no new dependency for a few lines.
 
 ## Companions
 
 **Standalone.** Pairs with `pr-review` (which uses this skill's rules as its web review lens), `e2e-testing` (to verify what you built actually works), `optimization`, and `backend` (the OpenAPI spec is the contract between them).
+
+**Third-party, optional:** **Unslop** for the remediation pass on a screen that already looks generated, and **Ponytail** for keeping the code small. Both are handoffs, not requirements.
 
 ## References
 
